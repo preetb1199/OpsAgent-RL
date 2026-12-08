@@ -1,0 +1,17 @@
+# Pilot: real model (Qwen2.5-0.5B-Instruct), reduced scale. ~1-2 GPU-hours on a 24 GB GPU.
+extends: full.yaml
+name: pilot
+model: {base: Qwen/Qwen2.5-0.5B-Instruct}
+sim:
+  horizon: 8
+  planner: {n_candidates: 8, n_rollouts: 2}
+data: {teacher_episodes_per_regime: 12}
+train:
+  rft: {rounds: 1, n_states: 64}
+  preference_data: {n_states: 96, group_size: 4}
+  grpo: {iterations: 40, states_per_iter: 8, group_size: 6}
+  continual: {episodes_per_regime: 6, eval_episodes: 6}
+eval: {episodes: 12}
+reflexion: {episodes: 8}
+ope: {n_logged: 150, n_truth: 150, n_truth_llm: 15, n_online_eval: 30}
+judge: {n_steps: 120}

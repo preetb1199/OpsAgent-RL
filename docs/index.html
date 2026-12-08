@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OpsAgent-RL v1.0 — Verifiable-Reward Post-Training Testbed for Tool-Using Agents</title>
+  <meta name="description" content="Pure-PyTorch LoRA post-training and RL testbed featuring a Common Random Numbers fulfillment-center POMDP simulator, 7 allow-listed tools, SFT/RFT/DPO/IPO/GRPO trainers, and OPE estimators.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-global-nav" aria-label="Site navigation">
+    <div class="site-global-inner">
+      <a class="site-global-brand" href="https://www.preet-baxi.com/">Preet Baxi</a>
+      <nav class="site-global-links">
+        <a href="https://www.preet-baxi.com/">Home</a>
+        <a href="https://www.preet-baxi.com/research/" aria-current="page">Research</a>
+        <a href="https://www.preet-baxi.com/publications.html">Publications</a>
+        <a href="https://www.preet-baxi.com/#about">About</a>
+        <a href="https://www.preet-baxi.com/#contact">Contact</a>
+      </nav>
+      <a class="site-global-cv" href="https://www.preet-baxi.com/assets/Preet_Baxi_CV.pdf" target="_blank" rel="noopener noreferrer">CV &#8599;</a>
+    </div>
+  </header>
+  <nav class="top-nav">
+    <div class="nav-inner">
+      <a class="brand" href="#">OpsAgent-RL <span>v1.0 Post-Training Testbed</span></a>
+      <div class="nav-links">
+        <a href="#overview">Overview</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#findings">Key Audits</a>
+        <a href="#figures">Figures</a>
+        <a href="#methodology">Methodology</a>
+        <a href="#limitations">Limitations</a>
+        <a href="#reproduce">Reproduce</a>
+        <a href="#author">Author</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="pill-row">
+        <span class="pill pill-navy">Agentic RL &amp; Post-Training &middot; Baseline v1.0</span>
+        <span class="pill pill-teal">Pure PyTorch LoRA &middot; 69/69 Tests &middot; Ruff Clean</span>
+        <span class="pill pill-amber">Open-Source Testbed &middot; Verified v1.0 Baseline</span>
+      </div>
+      <h1>OpsAgent-RL: Verifiable-Reward Post-Training Testbed for Tool-Using Operations Agents</h1>
+      <p class="subtitle">
+        A transparent pure-PyTorch LoRA post-training suite combining a Common Random Numbers fulfillment-center
+        POMDP, 7 allow-listed JSON tools, SFT/RFT/DPO/IPO/GRPO trainers, continual diagnostics, and off-policy evaluation.
+      </p>
+      <p class="author-line">
+        <a href="https://www.preet-baxi.com/">Preet Baxi</a> &middot; University of Michigan &middot; December 2026
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://github.com/preetb1199/OpsAgent-RL">GitHub Repository</a>
+        <a class="btn btn-secondary" href="OPSAGENT_RESEARCH_OVERVIEW.pdf">1-Page Overview (PDF)</a>
+        <a class="btn btn-secondary" href="https://github.com/preetb1199/OpsAgent-RL/blob/main/docs/MATHEMATICS.md">Mathematical Foundations</a>
+        <a class="btn btn-secondary" href="https://github.com/preetb1199/OpsAgent-RL/blob/main/docs/ARCHITECTURE.md">Architecture</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="stat-strip">
+    <div class="stat-card">
+      <div class="stat-value">69 / 69</div>
+      <div class="stat-label">Automated Unit &amp; Math Tests<br>(0 Ruff Lint Errors)</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value">10 Fixes</div>
+      <div class="stat-label">Reward-Hacking, KL &amp;<br>OPE Audits Resolved</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value">5 Trainers</div>
+      <div class="stat-label">SFT &middot; RFT &middot; DPO &middot; IPO &middot; GRPO<br>+ Offline FQI / OPE Suite</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value">5.6% &rarr; 29.4%</div>
+      <div class="stat-label">Qwen2.5-0.5B Strict GSM8K<br>(Lenient Flat: Format Diagnostic)</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value">~35&times; Faster</div>
+      <div class="stat-label">Chunked CE + Grad Ckpt<br>(0 GB Swap on Apple M3)</div>
+    </div>
+  </div>
+
+  <main>
+    <section id="overview">
+      <h2>Research Overview &amp; Algorithmic Motivation</h2>
+      <p>
+        Reinforcement learning and preference optimization for tool-using agents frequently fail silently due to
+        subtle implementation bugs: malformed JSON actions inheriting previous valid allocations (reward hacking),
+        vanishing KL penalties on zero-variance rollout groups, stateful random baselines corrupting normalized
+        scores, or format-compliance gains masquerading as reasoning improvements.
+      </p>
+      <p>
+        <strong>OpsAgent-RL v1.0</strong> provides a clean, pure-PyTorch post-training testbed coupling a 5-queue
+        hourly fulfillment-center POMDP with exact Common Random Numbers (CRN) to 7 allow-listed JSON tools,
+        LoRA SFT/RFT/DPO/IPO/GRPO trainers, continual BWT/Forgetting diagnostics, and IS/WIS/PDIS/WPDIS/DR/ESS
+        off-policy estimators.
+      </p>
+      <div class="callout callout-warn">
+        <strong>Scope Notice:</strong> OpsAgent-RL <code>v1.0</code> is an audited, offline-verified algorithmic
+        testbed&mdash;<strong>not</strong> a peer-reviewed conference paper. It releases the deterministic
+        fulfillment-center simulator, LoRA post-training algorithms, and off-policy evaluation baseline.
+      </div>
+    </section>
+
+    <section id="architecture">
+      <h2>Architecture &amp; Post-Training Pipeline</h2>
+      <div class="figure-card">
+        <img src="figures/fig01_architecture_pipeline.png" alt="OpsAgent-RL v1.0 pure-PyTorch verifiable-reward post-training architecture">
+        <div class="figure-caption">
+          <strong>Figure 1 &mdash; OpsAgent-RL v1.0 Architecture.</strong> Exact CRN fulfillment POMDP feeding 7
+          allow-listed JSON tools, pure-PyTorch LoRA trainers with chunked hidden-state CE, and off-policy evaluation.
+        </div>
+        <div class="figure-links">
+          <a href="figures/fig01_architecture_pipeline.png">PNG (300 DPI)</a>
+          <a href="figures/svg/fig01_architecture_pipeline.svg">SVG</a>
+          <a href="figures/pdf/fig01_architecture_pipeline.pdf">PDF</a>
+          <a href="https://github.com/preetb1199/OpsAgent-RL/blob/main/docs/ARCHITECTURE.md">Architecture Docs &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="findings">
+      <h2>Verified Audits, Fixes &amp; Diagnostics</h2>
+      <div class="grid-3">
+        <div class="card">
+          <div class="card-tag">Simulator Calibration</div>
+          <h3>Large Planner Headroom</h3>
+          <p>
+            <code>rollout_planner</code> beats <code>deadline_greedy</code> by <strong>5,215 vs. 2,185</strong>
+            (normal, SLA 0.98 vs. 0.89) and <strong>1,991 vs. &minus;2,785</strong> under <code>pack_outage</code>
+            (SLA 0.89 vs. 0.73).
+          </p>
+        </div>
+        <div class="card">
+          <div class="card-tag warn">Reward-Hacking Fix</div>
+          <h3>Closed +31.47 JSON Exploit</h3>
+          <p>
+            Enforced fail-closed <code>invalid_policy="zero"</code> so malformed JSON actions cannot fall back to
+            <code>prev_alloc</code> (&minus;0.0085 vs. &minus;31.475 for a bad valid plan).
+          </p>
+        </div>
+        <div class="card">
+          <div class="card-tag">Strict vs. Lenient Gap</div>
+          <h3>Format vs. Reasoning Audit</h3>
+          <p>
+            Companion <code>Qwen2.5-0.5B</code> LoRA SFT lifted strict GSM8K <strong>5.63% &rarr; 29.38%</strong>
+            (<code>p = 1.62e-9</code>) via format compliance (<strong>8.75% &rarr; 97.50%</strong>) while lenient
+            accuracy stayed flat at <strong>29.38%</strong>.
+          </p>
+        </div>
+        <div class="card">
+          <div class="card-tag">Systems Forensics</div>
+          <h3>~35&times; Faster, 0 GB Swap</h3>
+          <p>
+            Combining <code>bf16</code> + gradient checkpointing + chunked hidden-state CE cut Apple M3 MPS driver
+            RAM from <strong>14.0 GB</strong> (+6.5 GB swap crash) down to <strong>1.3&ndash;2.5 GB</strong>.
+          </p>
+        </div>
+        <div class="card">
+          <div class="card-tag">GRPO Mathematical Fix</div>
+          <h3>Active k3 KL on Zero-Var</h3>
+          <p>
+            Fixed GRPO so <code>k3</code> KL regularization remains active even when all rollouts in a group receive
+            identical scalar rewards (verified in live <code>Qwen2.5-0.5B</code> runs).
+          </p>
+        </div>
+        <div class="card">
+          <div class="card-tag">Statistical Rigor</div>
+          <h3>Cross-Fitted FQI &amp; OPE</h3>
+          <p>
+            Provides episode-level cross-fitted FQI/FQE, IS/WIS/PDIS/WPDIS/DR/ESS estimators, SHA-256 deterministic
+            stage seeding, and zero-diff-safe paired Wilcoxon tests.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="figures">
+      <h2>Audited Figures (Deterministically Regenerated)</h2>
+
+      <div class="figure-card">
+        <img src="figures/fig02_simulator_headroom_and_reward_audit.png" alt="Figure 2: Fulfillment simulator headroom and invalid-JSON reward hacking fix" loading="lazy">
+        <div class="figure-caption">
+          <strong>Figure 2 &mdash; Simulator Calibration &amp; Invalid-Action Reward-Hacking Closure.</strong>
+          Left: verified CRN headroom between <code>deadline_greedy</code> and <code>rollout_planner</code>. Right: closing
+          the +31.47 invalid-JSON fallback exploit with fail-closed zero allocation.
+        </div>
+        <div class="figure-links">
+          <a href="figures/fig02_simulator_headroom_and_reward_audit.png">PNG (300 DPI)</a>
+          <a href="figures/svg/fig02_simulator_headroom_and_reward_audit.svg">SVG</a>
+          <a href="figures/pdf/fig02_simulator_headroom_and_reward_audit.pdf">PDF</a>
+        </div>
+      </div>
+
+      <div class="figure-card">
+        <img src="figures/fig03_posttraining_stages_and_memory.png" alt="Figure 3: Qwen2.5-0.5B post-training stages and Apple M3 MPS memory forensics" loading="lazy">
+        <div class="figure-caption">
+          <strong>Figure 3 &mdash; Companion <code>Qwen2.5-0.5B</code> Post-Training Diagnostics &amp; MPS Memory Forensics.</strong>
+          Left: held-out strict vs. lenient GSM8K accuracy, format compliance, HelpSteer2 RM, and DPO implicit accuracy.
+          Right: eliminating swap collapse on 24 GB Apple M3 unified memory (~35&times; throughput gain).
+        </div>
+        <div class="figure-links">
+          <a href="figures/fig03_posttraining_stages_and_memory.png">PNG (300 DPI)</a>
+          <a href="figures/svg/fig03_posttraining_stages_and_memory.svg">SVG</a>
+          <a href="figures/pdf/fig03_posttraining_stages_and_memory.pdf">PDF</a>
+        </div>
+      </div>
+
+      <div class="figure-card">
+        <img src="figures/fig04_ope_and_continual_diagnostics.png" alt="Figure 4: CRN variance reduction and 69-test audit matrix" loading="lazy">
+        <div class="figure-caption">
+          <strong>Figure 4 &mdash; CRN Variance Reduction &amp; 69-Test Audit Matrix.</strong>
+          Left: standard-error reduction from paired Common Random Numbers across rollout budgets. Right: full automated
+          verification status (69/69 tests + ruff clean).
+        </div>
+        <div class="figure-links">
+          <a href="figures/fig04_ope_and_continual_diagnostics.png">PNG (300 DPI)</a>
+          <a href="figures/svg/fig04_ope_and_continual_diagnostics.svg">SVG</a>
+          <a href="figures/pdf/fig04_ope_and_continual_diagnostics.pdf">PDF</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="methodology">
+      <h2>CRN Variance-Reduction Explorer</h2>
+      <div class="formula-box">
+        Var(&Delta;&#770;<sub>CRN</sub>) = Var(R<sub>A</sub>) + Var(R<sub>B</sub>) &minus; 2&rho;<sub>CRN</sub>&sigma;<sub>A</sub>&sigma;<sub>B</sub>
+      </div>
+      <p>
+        Explore how positive trajectory correlation &rho;<sub>CRN</sub> induced by shared arrival/disruption RNG seeds
+        reduces required evaluation episodes for comparing two agent policies:
+      </p>
+      <div class="calc-card">
+        <label for="crnSlider"><strong>Paired Policy Correlation under CRN (&rho;<sub>CRN</sub>):</strong> <span id="crnVal">0.80</span></label>
+        <input id="crnSlider" type="range" min="0.00" max="0.95" step="0.05" value="0.80">
+        <div class="calc-grid">
+          <div class="calc-metric"><small>Variance Reduction Factor</small><strong id="vrfVal">5.00&times;</strong></div>
+          <div class="calc-metric"><small>CI Width Ratio (CRN / Indep)</small><strong id="ciwVal">0.447&times;</strong></div>
+          <div class="calc-metric"><small>Episodes Needed (vs. 100 Indep)</small><strong id="epVal">20</strong></div>
+          <div class="calc-metric"><small>Compute Saved</small><strong id="saveVal">80%</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="limitations">
+      <h2>Limitations &amp; Scope Disclosures</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Scope Area</th><th>Explicit Boundary</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Algorithmic Testbed Scope</strong></td><td>OpsAgent-RL v1.0 verifies trainer/simulator/OPE math offline (69/69 tests) and small-model diagnostics; it does not claim large-scale frontier-LLM RL benchmarks.</td></tr>
+            <tr><td><strong>1-Step Contextual Bandit GRPO</strong></td><td>The baseline GRPO trainer operates on 1-step contextual bandit decisions with verifiable episode reward rather than long-horizon multi-turn token credit assignment.</td></tr>
+            <tr><td><strong>Stylized Operations Environment</strong></td><td>The 5-queue fulfillment simulator is a controlled synthetic POMDP designed for reproducible RL algorithm debugging, not a production warehouse digital twin.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="reproduce">
+      <h2>Reproducibility &amp; Offline Quick Start</h2>
+<pre>git clone https://github.com/preetb1199/OpsAgent-RL.git
+cd OpsAgent-RL
+python3 -m venv .venv &amp;&amp; source .venv/bin/activate
+pip install -e ".[dev]"
+
+ruff check .
+pytest -q                                     # 69/69 unit &amp; math tests ($0.00)
+python3 scripts/regenerate_public_figures.py  # Regenerate all 4 figures</pre>
+    </section>
+
+    <section id="author">
+      <h2>Citation &amp; Author</h2>
+<pre>@software{baxi2026opsagentrl,
+  author  = {Baxi, Preet},
+  title   = {OpsAgent-RL: Pure-PyTorch Verifiable-Reward Post-Training Testbed for Tool-Using Agents},
+  year    = {2026},
+  version = {1.0.0},
+  url     = {https://github.com/preetb1199/OpsAgent-RL},
+  note    = {Open-source algorithmic testbed (not a peer-reviewed conference paper)}
+}</pre>
+      <p>
+        <strong>Preet Baxi</strong> &middot;
+        <a href="https://www.preet-baxi.com/">Personal Website</a> &middot;
+        <a href="https://www.preet-baxi.com/research/">All Research</a> &middot;
+        <a href="https://github.com/preetb1199/OpsAgent-RL">GitHub</a> &middot;
+        <a href="OPSAGENT_RESEARCH_OVERVIEW.pdf">1-Page Overview (PDF)</a>
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    OpsAgent-RL v1.0 Testbed &middot; MIT License &middot;
+    <a href="https://github.com/preetb1199/OpsAgent-RL">GitHub</a> &middot;
+    <a href="https://www.preet-baxi.com/">preet-baxi.com</a>
+  </footer>
+
+  <script>
+    (function () {
+      const s = document.getElementById('crnSlider');
+      function update() {
+        const rho = parseFloat(s.value);
+        const vrf = 1 / (1 - rho);
+        const ciw = Math.sqrt(1 - rho);
+        const ep = Math.max(1, Math.round(100 * (1 - rho)));
+        document.getElementById('crnVal').textContent = rho.toFixed(2);
+        document.getElementById('vrfVal').textContent = vrf.toFixed(2) + '×';
+        document.getElementById('ciwVal').textContent = ciw.toFixed(3) + '×';
+        document.getElementById('epVal').textContent = String(ep);
+        document.getElementById('saveVal').textContent = Math.round(rho * 100) + '%';
+      }
+      s.addEventListener('input', update);
+      update();
+    })();
+  </script>
+</body>
+</html>

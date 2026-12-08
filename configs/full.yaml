@@ -1,0 +1,60 @@
+# Full experiment: Qwen2.5-1.5B-Instruct + LoRA on one 24-80 GB GPU.
+name: full
+seed: 0
+model:
+  base: Qwen/Qwen2.5-1.5B-Instruct
+memory: {embedder: hashing}      # or "st:sentence-transformers/all-MiniLM-L6-v2"
+sim:
+  horizon: 10
+  train_regimes: [normal, peak, carrier_disruption, labor_shortage]
+  planner: {n_candidates: 8, n_rollouts: 3}
+agent:
+  tools_enabled: true
+  tool_budget: 3
+  max_new_tokens: 192
+  temperature: 0.0
+  use_sop: true
+  few_shot: true
+scoring: {n_rollouts: 3, reward_scale: 100.0, invalid_penalty: 2.0, tool_cost: 0.05, free_tool_calls: 2}
+data:
+  teacher_episodes_per_regime: 40          # 4 regimes x 40 episodes x 10 decisions = 1,600 traces
+  state_noise: 0.2
+  api_teacher: null                         # e.g. {model: gpt-4o-mini, n_states: 256, group_size: 4, temperature: 0.8}
+  include_api_teacher_in_sft: true
+train:
+  common: {lr: 1.0e-4, epochs: 2, batch_size: 4, grad_accum: 4, max_length: 3072, lora_r: 16, lora_alpha: 32,
+           dtype: auto, gradient_checkpointing: true, log_every: 10}
+  sft: {}
+  rft: {rounds: 2, n_states: 256, group_size: 6, temperature: 0.9, accept_margin: 0.0, lr: 5.0e-5, epochs: 1}
+  preference_data: {n_states: 512, group_size: 6, temperature: 1.0, margin: 0.25}
+  dpo: {beta: 0.1, lr: 5.0e-6, epochs: 1, lora_r: 16}
+  ipo: {beta: 0.5, lr: 5.0e-6, epochs: 1}
+  grpo: {iterations: 150, states_per_iter: 8, group_size: 8, temperature: 1.0, lr: 1.0e-5, kl_beta: 0.04,
+         clip_eps: 0.2, inner_epochs: 2, micro_batch: 8, max_new_tokens: 192, scale_rewards: true, save_every: 25}
+  continual: {stages: [normal, peak, carrier_disruption], strategies: [sequential, replay, joint], replay_ratio: 0.5,
+              episodes_per_regime: 20, eval_episodes: 12, epochs: 1}
+eval:
+  regimes: [normal, peak, carrier_disruption, labor_shortage, pack_outage, peak_plus_outage]
+  episodes: 30
+  seed_offset: 900000
+  gen_batch_size: 32
+  baselines: [random, static, backlog_proportional, deadline_greedy, rollout_planner]
+  llm_conditions:
+    - {name: base_react, adapter: null}
+    - {name: base_no_tools, adapter: null, agent: {tools_enabled: false}}
+    - {name: base_no_sop, adapter: null, agent: {use_sop: false}}
+    - {name: base_multi_agent, adapter: null, multi_agent: true}
+    - {name: sft, adapter: "@sft"}
+    - {name: rft, adapter: "@rft"}
+    - {name: dpo, adapter: "@dpo"}
+    - {name: ipo, adapter: "@ipo"}
+    - {name: grpo, adapter: "@grpo"}
+    - {name: grpo_no_tools, adapter: "@grpo", agent: {tools_enabled: false}}
+  api_conditions: []                        # e.g. [{name: gpt-4o-mini_react, model: gpt-4o-mini}]
+  paired_baselines: [deadline_greedy, base_react, sft]
+reflexion: {regimes: [carrier_disruption, pack_outage], episodes: 16, adapter: "@sft", k: 2}
+ope: {regimes: [normal, carrier_disruption], n_logged: 400, n_truth: 400, k: 8, behaviour: {tau: 4.0, eps: 0.2},
+      llm_target: true, llm_adapter: "@sft", llm_tau: 1.0, n_truth_llm: 40, n_online_eval: 100, fqi_tau: 50.0}
+judge: {policies: [base_react, sft, grpo], n_steps: 400, modes: [rationale_only, grounded], backend: base,
+        bad_delta: 50.0}
+stages: [teacher_data, sft, rft, preference_data, dpo, ipo, grpo, continual, evaluate, reflexion, ope, judge, report]

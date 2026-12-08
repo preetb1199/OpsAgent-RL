@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use OpsAgent-RL v1.0 in your research, please cite this software."
+title: "OpsAgent-RL: Pure-PyTorch Verifiable-Reward Post-Training Testbed for Tool-Using Agents"
+version: "1.0.0"
+type: software
+authors:
+  - family-names: Baxi
+    given-names: Preet
+    affiliation: "University of Michigan"
+url: "https://www.preet-baxi.com/OpsAgent-RL/"
+repository-code: "https://github.com/preetb1199/OpsAgent-RL"
+license: MIT

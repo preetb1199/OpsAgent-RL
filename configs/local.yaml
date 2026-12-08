@@ -1,0 +1,35 @@
+# Laptop / small-GPU / Apple-Silicon / CPU profile: real model (Qwen2.5-0.5B-Instruct), reduced scale.
+# Runtime depends strongly on hardware (roughly hours on a laptop GPU/MPS; possibly overnight on CPU).
+extends: full.yaml
+name: local
+model: {base: Qwen/Qwen2.5-0.5B-Instruct}
+sim:
+  horizon: 6
+  planner: {n_candidates: 6, n_rollouts: 2}
+agent: {tool_budget: 2, max_new_tokens: 128, few_shot: true}
+scoring: {n_rollouts: 2}
+data: {teacher_episodes_per_regime: 10}
+train:
+  common: {batch_size: 2, grad_accum: 4, max_length: 2048, lora_r: 8, lora_alpha: 16, gradient_checkpointing: false}
+  rft: {rounds: 1, n_states: 32, group_size: 4}
+  preference_data: {n_states: 48, group_size: 4}
+  grpo: {iterations: 15, states_per_iter: 4, group_size: 4, micro_batch: 4, max_new_tokens: 128, save_every: 0}
+  continual: {stages: [normal, carrier_disruption], strategies: [sequential, replay, joint], episodes_per_regime: 6,
+              eval_episodes: 4}
+eval:
+  regimes: [normal, carrier_disruption, labor_shortage, pack_outage]
+  episodes: 8
+  gen_batch_size: 8
+  llm_conditions:
+    - {name: base_react, adapter: null}
+    - {name: base_no_tools, adapter: null, agent: {tools_enabled: false}}
+    - {name: base_multi_agent, adapter: null, multi_agent: true}
+    - {name: sft, adapter: "@sft"}
+    - {name: rft, adapter: "@rft"}
+    - {name: dpo, adapter: "@dpo"}
+    - {name: ipo, adapter: "@ipo"}
+    - {name: grpo, adapter: "@grpo"}
+  paired_baselines: [deadline_greedy, base_react, sft]
+reflexion: {regimes: [carrier_disruption], episodes: 6}
+ope: {regimes: [normal], n_logged: 150, n_truth: 150, n_truth_llm: 6, n_online_eval: 30}
+judge: {policies: [base_react, sft, grpo], n_steps: 60, backend: base}

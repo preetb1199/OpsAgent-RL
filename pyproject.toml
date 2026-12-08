@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "opsagent-rl"
+version = "0.1.0"
+description = "Post-training and evaluating tool-using LLM agents for fulfillment operations: trajectory SFT, rejection sampling, DPO/IPO, GRPO, verbal RL, continual learning and off-policy evaluation."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "Preet Baxi"}]
+dependencies = [
+  "numpy>=1.24", "scipy>=1.10", "scikit-learn>=1.3", "pandas>=2.0", "pyyaml>=6.0", "matplotlib>=3.7", "reportlab>=4.0",
+]
+
+[project.optional-dependencies]
+train = ["torch>=2.2", "transformers>=4.56", "peft>=0.13", "tokenizers>=0.19", "accelerate>=0.30"]
+api = ["openai>=1.30"]
+st = ["sentence-transformers>=2.7"]
+dev = ["pytest>=7.4", "ruff>=0.5"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 130
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = ["B008", "UP007", "B905"]

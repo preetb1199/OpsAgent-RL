@@ -1,0 +1,59 @@
+# Offline CPU smoke test: random tiny Qwen2-architecture model + local BPE tokenizer.
+# Exercises every stage end-to-end in a few minutes. Numbers are NOT research results.
+# exploration_mix > 0 injects scripted, protocol-valid turns so RFT/DPO/GRPO gradients are exercised
+# even though a random model never emits valid JSON. Real runs keep exploration_mix = 0.
+name: smoke
+seed: 0
+model:
+  base: tiny                 # builds <run_dir>/tiny_base; set an HF id (e.g. Qwen/Qwen2.5-0.5B-Instruct) for real runs
+sim:
+  horizon: 4
+  train_regimes: [normal, peak, carrier_disruption, labor_shortage]
+  planner: {n_candidates: 6, n_rollouts: 1}
+agent:
+  tools_enabled: true
+  tool_budget: 2
+  max_new_tokens: 40
+  temperature: 0.0
+  use_sop: true
+  few_shot: false
+scoring: {n_rollouts: 1, reward_scale: 100.0, invalid_penalty: 2.0, tool_cost: 0.05, free_tool_calls: 2}
+data:
+  teacher_episodes_per_regime: 1
+  state_noise: 0.2
+  api_teacher: null
+train:
+  common: {lr: 5.0e-4, epochs: 1, batch_size: 2, grad_accum: 1, max_length: 1024, lora_r: 4, lora_alpha: 8,
+           target_modules: [q_proj, v_proj], dtype: float32, log_every: 1}
+  sft: {}
+  rft: {rounds: 1, n_states: 3, group_size: 2, temperature: 1.0, accept_margin: -100.0, max_new_tokens: 40,
+        exploration_mix: 0.7}
+  preference_data: {n_states: 4, group_size: 3, temperature: 1.0, margin: 0.0, exploration_mix: 0.7}
+  dpo: {beta: 0.1}
+  ipo: {beta: 0.5}
+  grpo: {iterations: 2, states_per_iter: 2, group_size: 2, temperature: 1.0, micro_batch: 4, max_new_tokens: 40,
+         kl_beta: 0.04, save_every: 0, exploration_mix: 0.7, allow_off_policy: true}
+  continual: {stages: [normal, carrier_disruption], strategies: [sequential, replay, joint], replay_ratio: 0.5,
+              episodes_per_regime: 1, eval_episodes: 2}
+eval:
+  regimes: [normal, carrier_disruption, pack_outage]
+  episodes: 3
+  seed_offset: 900000
+  gen_batch_size: 16
+  baselines: [random, static, backlog_proportional, deadline_greedy, rollout_planner]
+  llm_conditions:
+    - {name: base_react, adapter: null}
+    - {name: base_no_tools, adapter: null, agent: {tools_enabled: false}}
+    - {name: base_multi_agent, adapter: null, multi_agent: true}
+    - {name: sft, adapter: "@sft"}
+    - {name: rft, adapter: "@rft"}
+    - {name: dpo, adapter: "@dpo"}
+    - {name: ipo, adapter: "@ipo"}
+    - {name: grpo, adapter: "@grpo"}
+  api_conditions: []
+  paired_baselines: [deadline_greedy]
+reflexion: {regimes: [carrier_disruption], episodes: 3, adapter: "@sft", k: 2}
+ope: {regimes: [normal], n_logged: 30, n_truth: 30, k: 6, behaviour: {tau: 4.0, eps: 0.2}, llm_target: true,
+      llm_adapter: "@sft", n_truth_llm: 3, n_online_eval: 5}
+judge: {policies: [base_react, sft], n_steps: 20, modes: [rationale_only, grounded], backend: heuristic}
+stages: [teacher_data, sft, rft, preference_data, dpo, ipo, grpo, continual, evaluate, reflexion, ope, judge, report]

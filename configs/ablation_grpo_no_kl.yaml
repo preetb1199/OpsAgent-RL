@@ -1,0 +1,11 @@
+# Ablation: GRPO without the KL anchor and without std-normalised advantages (Dr. GRPO-style).
+# Reuse an existing full run's SFT adapter:  --run-dir results/<full-run> is NOT used here; instead
+#   python scripts/run_pipeline.py --config configs/ablation_grpo_no_kl.yaml --set train.grpo.init=<path/to/adapters/sft>
+extends: full.yaml
+name: ablation_grpo_no_kl
+train:
+  grpo: {kl_beta: 0.0, scale_rewards: false}
+eval:
+  llm_conditions:
+    - {name: grpo_no_kl, adapter: "@grpo"}
+stages: [grpo, evaluate, report]

@@ -1,0 +1,316 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="750.96pt" height="302.688pt" viewBox="0 0 750.96 302.688" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-08T02:01:41.539933</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.0, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 302.688 
+L 750.96 302.688 
+L 750.96 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 24.498 179.6184 
+L 143.352 179.6184 
+Q 150.048 179.6184 150.048 172.9656 
+L 150.048 63.1944 
+Q 150.048 56.5416 143.352 56.5416 
+L 24.498 56.5416 
+Q 17.802 56.5416 17.802 63.1944 
+L 17.802 172.9656 
+Q 17.802 179.6184 24.498 179.6184 
+z
+" clip-path="url(#p8e24895299)" style="fill: #eef2ff; stroke: #1b365d; stroke-width: 1.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 169.578 179.6184 
+L 294.012 179.6184 
+Q 300.708 179.6184 300.708 172.9656 
+L 300.708 63.1944 
+Q 300.708 56.5416 294.012 56.5416 
+L 169.578 56.5416 
+Q 162.882 56.5416 162.882 63.1944 
+L 162.882 172.9656 
+Q 162.882 179.6184 169.578 179.6184 
+z
+" clip-path="url(#p8e24895299)" style="fill: #f0fdfa; stroke: #167c80; stroke-width: 1.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 320.238 179.6184 
+L 439.092 179.6184 
+Q 445.788 179.6184 445.788 172.9656 
+L 445.788 63.1944 
+Q 445.788 56.5416 439.092 56.5416 
+L 320.238 56.5416 
+Q 313.542 56.5416 313.542 63.1944 
+L 313.542 172.9656 
+Q 313.542 179.6184 320.238 179.6184 
+z
+" clip-path="url(#p8e24895299)" style="fill: #fef3c7; stroke: #b45309; stroke-width: 1.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 465.318 179.6184 
+L 589.752 179.6184 
+Q 596.448 179.6184 596.448 172.9656 
+L 596.448 63.1944 
+Q 596.448 56.5416 589.752 56.5416 
+L 465.318 56.5416 
+Q 458.622 56.5416 458.622 63.1944 
+L 458.622 172.9656 
+Q 458.622 179.6184 465.318 179.6184 
+z
+" clip-path="url(#p8e24895299)" style="fill: #eff6ff; stroke: #3b6ea5; stroke-width: 1.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 615.978 179.6184 
+L 726.462 179.6184 
+Q 733.158 179.6184 733.158 172.9656 
+L 733.158 63.1944 
+Q 733.158 56.5416 726.462 56.5416 
+L 615.978 56.5416 
+Q 609.282 56.5416 609.282 63.1944 
+L 609.282 172.9656 
+Q 609.282 179.6184 615.978 179.6184 
+z
+" clip-path="url(#p8e24895299)" style="fill: #fef2f2; stroke: #b91c1c; stroke-width: 1.6; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 23.382 284.4 
+L 727.578 284.4 
+Q 733.158 284.4 733.158 278.856 
+L 733.158 200.1312 
+Q 733.158 194.5872 727.578 194.5872 
+L 23.382 194.5872 
+Q 17.802 194.5872 17.802 200.1312 
+L 17.802 278.856 
+Q 17.802 284.4 23.382 284.4 
+z
+" clip-path="url(#p8e24895299)" style="fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 13px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; text-anchor: start; fill: #102440" x="21.15" y="24.9408" transform="rotate(-0 21.15 24.9408)">OpsAgent-RL v1.0 — Pure-PyTorch Verifiable-Reward Post-Training &amp; Operations POMDP Testbed</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 9.2px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; text-anchor: start; fill: #64748b" x="21.15" y="43.236" transform="rotate(-0 21.15 43.236)">Common Random Numbers fulfillment simulator, 7 allow-listed JSON tools, LoRA SFT/RFT/DPO/IPO/GRPO trainers, and OPE</text>
+   </g>
+   <g id="text_3">
+    <text style="font-weight: 700; font-size: 9.8px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; text-anchor: start; fill: #1b365d" x="27.846" y="80.620069" transform="rotate(-0 27.846 80.620069)">1. CRN POMDP</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; fill: #1e293b" transform="translate(27.846 95.88435)">5-queue fulfillment</text>
+    <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; fill: #1e293b" transform="translate(27.846 105.754413)">• Exact paired RNG stream</text>
+    <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; fill: #1e293b" transform="translate(27.846 115.624475)">• Normal &amp; pack_outage</text>
+    <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; fill: #1e293b" transform="translate(27.846 125.717038)">• Disruption-onset timing</text>
+    <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; fill: #1e293b" transform="translate(27.846 135.5871)">• Large planner headroom</text>
+   </g>
+   <g id="text_5">
+    <text style="font-weight: 700; font-size: 9.8px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; text-anchor: start; fill: #167c80" x="172.926" y="80.620069" transform="rotate(-0 172.926 80.620069)">2. Tool Sandbox</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; fill: #1e293b" transform="translate(172.926 95.88435)">7 allow-listed tools</text>
+    <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; fill: #1e293b" transform="translate(172.926 105.754413)">• Strict ReAct JSON schema</text>
+    <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; fill: #1e293b" transform="translate(172.926 115.624475)">• Fail-closed invalid_policy</text>
+    <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; fill: #1e293b" transform="translate(172.926 125.717038)">• Closes +31.47 reward hack</text>
+    <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; fill: #1e293b" transform="translate(172.926 135.5871)">• Stateless reference policy</text>
+   </g>
+   <g id="text_7">
+    <text style="font-weight: 700; font-size: 9.8px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; text-anchor: start; fill: #b45309" x="323.586" y="80.620069" transform="rotate(-0 323.586 80.620069)">3. LoRA Trainers</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; fill: #1e293b" transform="translate(323.586 95.88435)">Pure-PyTorch suite</text>
+    <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; fill: #1e293b" transform="translate(323.586 105.754413)">• SFT (DART planner traces)</text>
+    <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; fill: #1e293b" transform="translate(323.586 115.624475)">• Iterated RFT, DPO, IPO</text>
+    <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; fill: #1e293b" transform="translate(323.586 125.494538)">• 1-step bandit GRPO (k3)</text>
+    <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; fill: #1e293b" transform="translate(323.586 135.3646)">• Chunked hidden-state CE</text>
+   </g>
+   <g id="text_9">
+    <text style="font-weight: 700; font-size: 9.8px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; text-anchor: start; fill: #3b6ea5" x="468.666" y="80.620069" transform="rotate(-0 468.666 80.620069)">4. Continual &amp; OPE</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; fill: #1e293b" transform="translate(468.666 95.88435)">Statistical diagnostics</text>
+    <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; fill: #1e293b" transform="translate(468.666 105.754413)">• BWT / Forgetting metrics</text>
+    <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; fill: #1e293b" transform="translate(468.666 115.624475)">• Cross-fitted FQI / FQE</text>
+    <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; fill: #1e293b" transform="translate(468.666 125.494538)">• IS / WIS / PDIS / DR / ESS</text>
+    <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; fill: #1e293b" transform="translate(468.666 135.3646)">• Clustered Wilson CIs</text>
+   </g>
+   <g id="text_11">
+    <text style="font-weight: 700; font-size: 9.8px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; text-anchor: start; fill: #b91c1c" x="619.326" y="80.620069" transform="rotate(-0 619.326 80.620069)">5. Verified Audit</text>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; fill: #1e293b" transform="translate(619.326 95.88435)">69/69 tests passing</text>
+    <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; fill: #1e293b" transform="translate(619.326 105.754413)">• 0 ruff lint errors</text>
+    <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; fill: #1e293b" transform="translate(619.326 115.624475)">• 10 Task-1 defects fixed</text>
+    <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; fill: #1e293b" transform="translate(619.326 125.494538)">• SHA-256 stage seeds</text>
+    <text style="font-size: 8px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; fill: #1e293b" transform="translate(619.326 135.3646)">• $0.00 offline smoke</text>
+   </g>
+   <g id="patch_8">
+    <path d="M 152.050179 118.08 
+Q 156.465151 118.08 158.867662 118.08 
+" style="fill: none; stroke: #1b365d; stroke-width: 1.8; stroke-linecap: round"/>
+    <path d="M 153.667662 115.48 
+L 158.867662 118.08 
+L 153.667662 120.68 
+z
+" style="fill: #1b365d; stroke: #1b365d; stroke-width: 1.8; stroke-linecap: round"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 302.710179 118.08 
+Q 307.125151 118.08 309.527662 118.08 
+" style="fill: none; stroke: #1b365d; stroke-width: 1.8; stroke-linecap: round"/>
+    <path d="M 304.327662 115.48 
+L 309.527662 118.08 
+L 304.327662 120.68 
+z
+" style="fill: #1b365d; stroke: #1b365d; stroke-width: 1.8; stroke-linecap: round"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 447.790179 118.08 
+Q 452.205151 118.08 454.607662 118.08 
+" style="fill: none; stroke: #1b365d; stroke-width: 1.8; stroke-linecap: round"/>
+    <path d="M 449.407662 115.48 
+L 454.607662 118.08 
+L 449.407662 120.68 
+z
+" style="fill: #1b365d; stroke: #1b365d; stroke-width: 1.8; stroke-linecap: round"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 598.450179 118.08 
+Q 602.865151 118.08 605.267662 118.08 
+" style="fill: none; stroke: #1b365d; stroke-width: 1.8; stroke-linecap: round"/>
+    <path d="M 600.067662 115.48 
+L 605.267662 118.08 
+L 600.067662 120.68 
+z
+" style="fill: #1b365d; stroke: #1b365d; stroke-width: 1.8; stroke-linecap: round"/>
+   </g>
+   <g id="text_13">
+    <text style="font-weight: 700; font-size: 9.5px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; text-anchor: start; fill: #102440" x="32.31" y="211.2192" transform="rotate(-0 32.31 211.2192)">Verified GRPO Objective &amp; Reward-Hacking Guard</text>
+   </g>
+   <g id="text_14">
+    <!-- $\mathcal{L}_{\mathrm{GRPO}} = -\mathbb{E}[\min(r_t \hat{A},\,\mathrm{clip}(r_t, 1-\epsilon, 1+\epsilon)\hat{A}) - \beta\, D_{\mathrm{KL}}^{k_3}(\pi_\theta \| \pi_{\mathrm{ref}})]$   with active KL on zero-var groups -->
+    <g style="fill: #0f172a" transform="translate(32.31 231.732)">
+     <text>
+      <tspan x="0" y="-0.14375" style="font-style: italic; font-size: 9.1px; font-family: 'STIXNonUnicode'; fill: #0f172a"></tspan>
+      <tspan x="43.770258" y="-0.14375" style="font-style: italic; font-size: 9.1px; font-family: 'STIXNonUnicode'; fill: #0f172a"></tspan>
+      <tspan x="6.409741" y="1.332812" style="font-size: 6.37px; font-family: 'DejaVu Sans'; fill: #0f172a">G</tspan>
+      <tspan x="11.35943" y="1.332812" style="font-size: 6.37px; font-family: 'DejaVu Sans'; fill: #0f172a">R</tspan>
+      <tspan x="15.79762" y="1.332812" style="font-size: 6.37px; font-family: 'DejaVu Sans'; fill: #0f172a">P</tspan>
+      <tspan x="19.649457" y="1.332812" style="font-size: 6.37px; font-family: 'DejaVu Sans'; fill: #0f172a">O</tspan>
+      <tspan x="210.90457" y="2.317187" style="font-size: 6.37px; font-family: 'DejaVu Sans'; fill: #0f172a">K</tspan>
+      <tspan x="215.093248" y="2.317187" style="font-size: 6.37px; font-family: 'DejaVu Sans'; fill: #0f172a">L</tspan>
+      <tspan x="242.161998" y="1.332812" style="font-size: 6.37px; font-family: 'DejaVu Sans'; fill: #0f172a">r</tspan>
+      <tspan x="244.788109" y="1.332812" style="font-size: 6.37px; font-family: 'DejaVu Sans'; fill: #0f172a">e</tspan>
+      <tspan x="248.717918" y="1.332812" style="font-size: 6.37px; font-family: 'DejaVu Sans'; fill: #0f172a">f</tspan>
+      <tspan x="26.700983" y="-0.14375" style="font-size: 9.1px; font-family: 'DejaVu Sans'; fill: #0f172a">=</tspan>
+      <tspan x="36.124506" y="-0.14375" style="font-size: 9.1px; font-family: 'DejaVu Sans'; fill: #0f172a">−</tspan>
+      <tspan x="49.601129" y="-0.14375" style="font-size: 9.1px; font-family: 'DejaVu Sans'; fill: #0f172a">[</tspan>
+      <tspan x="53.161127" y="-0.14375" style="font-size: 9.1px; font-family: 'DejaVu Sans'; fill: #0f172a">m</tspan>
+      <tspan x="62.049982" y="-0.14375" style="font-size: 9.1px; font-family: 'DejaVu Sans'; fill: #0f172a">i</tspan>
+      <tspan x="64.585199" y="-0.14375" style="font-size: 9.1px; font-family: 'DejaVu Sans'; fill: #0f172a">n</tspan>
+      <tspan x="70.368524" y="-0.14375" style="font-size: 9.1px; font-family: 'DejaVu Sans'; fill: #0f172a">(</tspan>
+      <tspan x="86.672925" y="-0.14375" style="font-size: 9.1px; font-family: 'DejaVu Sans'; fill: #0f172a">,</tspan>
+      <tspan x="86.694363" y="-2.796875" style="font-size: 9.1px; font-family: 'DejaVu Sans'; fill: #0f172a">̂</tspan>
+      <tspan x="92.832775" y="-0.14375" style="font-size: 9.1px; font-family: 'DejaVu Sans'; fill: #0f172a">c</tspan>
+      <tspan x="97.849743" y="-0.14375" style="font-size: 9.1px; font-family: 'DejaVu Sans'; fill: #0f172a">l</tspan>
+      <tspan x="100.38496" y="-0.14375" style="font-size: 9.1px; font-family: 'DejaVu Sans'; fill: #0f172a">i</tspan>
+      <tspan x="102.920177" y="-0.14375" style="font-size: 9.1px; font-family: 'DejaVu Sans'; fill: #0f172a">p</tspan>
+      <tspan x="108.712414" y="-0.14375" style="font-size: 9.1px; font-family: 'DejaVu Sans'; fill: #0f172a">(</tspan>
+      <tspan x="118.774566" y="-0.14375" style="font-size: 9.1px; font-family: 'DejaVu Sans'; fill: #0f172a">,</tspan>
+      <tspan x="123.45291" y="-0.14375" style="font-size: 9.1px; font-family: 'DejaVu Sans'; fill: #0f172a">1</tspan>
+      <tspan x="131.036285" y="-0.14375" style="font-size: 9.1px; font-family: 'DejaVu Sans'; fill: #0f172a">−</tspan>
+      <tspan x="145.392119" y="-0.14375" style="font-size: 9.1px; font-family: 'DejaVu Sans'; fill: #0f172a">,</tspan>
+      <tspan x="150.070464" y="-0.14375" style="font-size: 9.1px; font-family: 'DejaVu Sans'; fill: #0f172a">1</tspan>
+      <tspan x="157.653838" y="-0.14375" style="font-size: 9.1px; font-family: 'DejaVu Sans'; fill: #0f172a">+</tspan>
+      <tspan x="172.009673" y="-0.14375" style="font-size: 9.1px; font-family: 'DejaVu Sans'; fill: #0f172a">)</tspan>
+      <tspan x="181.811919" y="-0.14375" style="font-size: 9.1px; font-family: 'DejaVu Sans'; fill: #0f172a">)</tspan>
+      <tspan x="181.833358" y="-2.796875" style="font-size: 9.1px; font-family: 'DejaVu Sans'; fill: #0f172a">̂</tspan>
+      <tspan x="187.149688" y="-0.14375" style="font-size: 9.1px; font-family: 'DejaVu Sans'; fill: #0f172a">−</tspan>
+      <tspan x="218.898002" y="-0.14375" style="font-size: 9.1px; font-family: 'DejaVu Sans'; fill: #0f172a">(</tspan>
+      <tspan x="232.105784" y="-0.14375" style="font-size: 9.1px; font-family: 'DejaVu Sans'; fill: #0f172a">‖</tspan>
+      <tspan x="251.212736" y="-0.14375" style="font-size: 9.1px; font-family: 'DejaVu Sans'; fill: #0f172a">)</tspan>
+      <tspan x="254.772734" y="-0.14375" style="font-size: 9.1px; font-family: 'DejaVu Sans'; fill: #0f172a">]</tspan>
+      <tspan x="258.332731" y="-0.14375" style="font-size: 9.1px; font-family: 'DejaVu Sans'; fill: #0f172a"> </tspan>
+      <tspan x="261.233305" y="-0.14375" style="font-size: 9.1px; font-family: 'DejaVu Sans'; fill: #0f172a"> </tspan>
+      <tspan x="264.133879" y="-0.14375" style="font-size: 9.1px; font-family: 'DejaVu Sans'; fill: #0f172a"> </tspan>
+      <tspan x="267.034453" y="-0.14375" style="font-size: 9.1px; font-family: 'DejaVu Sans'; fill: #0f172a">w</tspan>
+      <tspan x="274.497526" y="-0.14375" style="font-size: 9.1px; font-family: 'DejaVu Sans'; fill: #0f172a">i</tspan>
+      <tspan x="277.032744" y="-0.14375" style="font-size: 9.1px; font-family: 'DejaVu Sans'; fill: #0f172a">t</tspan>
+      <tspan x="280.610563" y="-0.14375" style="font-size: 9.1px; font-family: 'DejaVu Sans'; fill: #0f172a">h</tspan>
+      <tspan x="286.393889" y="-0.14375" style="font-size: 9.1px; font-family: 'DejaVu Sans'; fill: #0f172a"> </tspan>
+      <tspan x="289.294462" y="-0.14375" style="font-size: 9.1px; font-family: 'DejaVu Sans'; fill: #0f172a">a</tspan>
+      <tspan x="294.886198" y="-0.14375" style="font-size: 9.1px; font-family: 'DejaVu Sans'; fill: #0f172a">c</tspan>
+      <tspan x="299.903166" y="-0.14375" style="font-size: 9.1px; font-family: 'DejaVu Sans'; fill: #0f172a">t</tspan>
+      <tspan x="303.480986" y="-0.14375" style="font-size: 9.1px; font-family: 'DejaVu Sans'; fill: #0f172a">i</tspan>
+      <tspan x="306.016203" y="-0.14375" style="font-size: 9.1px; font-family: 'DejaVu Sans'; fill: #0f172a">v</tspan>
+      <tspan x="311.41635" y="-0.14375" style="font-size: 9.1px; font-family: 'DejaVu Sans'; fill: #0f172a">e</tspan>
+      <tspan x="317.030363" y="-0.14375" style="font-size: 9.1px; font-family: 'DejaVu Sans'; fill: #0f172a"> </tspan>
+      <tspan x="319.930937" y="-0.14375" style="font-size: 9.1px; font-family: 'DejaVu Sans'; fill: #0f172a">K</tspan>
+      <tspan x="325.914763" y="-0.14375" style="font-size: 9.1px; font-family: 'DejaVu Sans'; fill: #0f172a">L</tspan>
+      <tspan x="330.998564" y="-0.14375" style="font-size: 9.1px; font-family: 'DejaVu Sans'; fill: #0f172a"> </tspan>
+      <tspan x="333.899138" y="-0.14375" style="font-size: 9.1px; font-family: 'DejaVu Sans'; fill: #0f172a">o</tspan>
+      <tspan x="339.481962" y="-0.14375" style="font-size: 9.1px; font-family: 'DejaVu Sans'; fill: #0f172a">n</tspan>
+      <tspan x="345.265288" y="-0.14375" style="font-size: 9.1px; font-family: 'DejaVu Sans'; fill: #0f172a"> </tspan>
+      <tspan x="348.165861" y="-0.14375" style="font-size: 9.1px; font-family: 'DejaVu Sans'; fill: #0f172a">z</tspan>
+      <tspan x="352.955595" y="-0.14375" style="font-size: 9.1px; font-family: 'DejaVu Sans'; fill: #0f172a">e</tspan>
+      <tspan x="358.569609" y="-0.14375" style="font-size: 9.1px; font-family: 'DejaVu Sans'; fill: #0f172a">r</tspan>
+      <tspan x="362.321196" y="-0.14375" style="font-size: 9.1px; font-family: 'DejaVu Sans'; fill: #0f172a">o</tspan>
+      <tspan x="367.90402" y="-0.14375" style="font-size: 9.1px; font-family: 'DejaVu Sans'; fill: #0f172a">-</tspan>
+      <tspan x="371.196684" y="-0.14375" style="font-size: 9.1px; font-family: 'DejaVu Sans'; fill: #0f172a">v</tspan>
+      <tspan x="376.59683" y="-0.14375" style="font-size: 9.1px; font-family: 'DejaVu Sans'; fill: #0f172a">a</tspan>
+      <tspan x="382.188566" y="-0.14375" style="font-size: 9.1px; font-family: 'DejaVu Sans'; fill: #0f172a">r</tspan>
+      <tspan x="385.940153" y="-0.14375" style="font-size: 9.1px; font-family: 'DejaVu Sans'; fill: #0f172a"> </tspan>
+      <tspan x="388.840727" y="-0.14375" style="font-size: 9.1px; font-family: 'DejaVu Sans'; fill: #0f172a">g</tspan>
+      <tspan x="394.632963" y="-0.14375" style="font-size: 9.1px; font-family: 'DejaVu Sans'; fill: #0f172a">r</tspan>
+      <tspan x="398.38455" y="-0.14375" style="font-size: 9.1px; font-family: 'DejaVu Sans'; fill: #0f172a">o</tspan>
+      <tspan x="403.967375" y="-0.14375" style="font-size: 9.1px; font-family: 'DejaVu Sans'; fill: #0f172a">u</tspan>
+      <tspan x="409.7507" y="-0.14375" style="font-size: 9.1px; font-family: 'DejaVu Sans'; fill: #0f172a">p</tspan>
+      <tspan x="415.542936" y="-0.14375" style="font-size: 9.1px; font-family: 'DejaVu Sans'; fill: #0f172a">s</tspan>
+      <tspan x="73.928522" y="-0.14375" style="font-style: oblique; font-size: 9.1px; font-family: 'DejaVu Sans'; fill: #0f172a">r</tspan>
+      <tspan x="80.430676" y="-0.14375" style="font-style: oblique; font-size: 9.1px; font-family: 'DejaVu Sans'; fill: #0f172a">A</tspan>
+      <tspan x="112.272411" y="-0.14375" style="font-style: oblique; font-size: 9.1px; font-family: 'DejaVu Sans'; fill: #0f172a">r</tspan>
+      <tspan x="140.459807" y="-0.14375" style="font-style: oblique; font-size: 9.1px; font-family: 'DejaVu Sans'; fill: #0f172a">ε</tspan>
+      <tspan x="167.077361" y="-0.14375" style="font-style: oblique; font-size: 9.1px; font-family: 'DejaVu Sans'; fill: #0f172a">ε</tspan>
+      <tspan x="175.569671" y="-0.14375" style="font-style: oblique; font-size: 9.1px; font-family: 'DejaVu Sans'; fill: #0f172a">A</tspan>
+      <tspan x="196.573211" y="-0.14375" style="font-style: oblique; font-size: 9.1px; font-family: 'DejaVu Sans'; fill: #0f172a">β</tspan>
+      <tspan x="203.878142" y="-0.14375" style="font-style: oblique; font-size: 9.1px; font-family: 'DejaVu Sans'; fill: #0f172a">D</tspan>
+      <tspan x="222.458" y="-0.14375" style="font-style: oblique; font-size: 9.1px; font-family: 'DejaVu Sans'; fill: #0f172a">π</tspan>
+      <tspan x="236.668284" y="-0.14375" style="font-style: oblique; font-size: 9.1px; font-family: 'DejaVu Sans'; fill: #0f172a">π</tspan>
+      <tspan x="77.680109" y="1.332812" style="font-style: oblique; font-size: 6.37px; font-family: 'DejaVu Sans'; fill: #0f172a">t</tspan>
+      <tspan x="116.023998" y="1.332812" style="font-style: oblique; font-size: 6.37px; font-family: 'DejaVu Sans'; fill: #0f172a">t</tspan>
+      <tspan x="211.53621" y="-4.508906" style="font-style: oblique; font-size: 6.37px; font-family: 'DejaVu Sans'; fill: #0f172a">k</tspan>
+      <tspan x="227.951713" y="1.332812" style="font-style: oblique; font-size: 6.37px; font-family: 'DejaVu Sans'; fill: #0f172a">θ</tspan>
+      <tspan x="215.235222" y="-3.475313" style="font-size: 4.459px; font-family: 'DejaVu Sans'; fill: #0f172a">3</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 7.7px; font-family: 'DejaVu Sans', 'Arial', 'Helvetica', sans-serif; text-anchor: start; fill: #64748b" x="32.31" y="261.1152" transform="rotate(-0 32.31 261.1152)">Open-source algorithmic testbed (v1.0, 69/69 tests passing): deterministic CRN simulator, LoRA trainers, and OPE diagnostics.</text>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p8e24895299">
+   <rect x="7.2" y="7.2" width="736.56" height="288.288"/>
+  </clipPath>
+ </defs>
+</svg>
